@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090619">
+  <title>PallazSEO | SEO Automation Dashboard</title>
+  <style>
+    :root {
+      --bg:#090619; --panel:#100921; --card:#17102d; --line:rgba(182,107,255,.18);
+      --purple:#8b35ff; --magenta:#e52bca; --cyan:#19c7ff; --text:#f5f0ff;
+      --muted:#a99cbd; --green:#4adea3;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at 75% 0%,rgba(139,53,255,.14),transparent 30%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+    button,input{font:inherit}
+    .app{display:flex;min-height:100vh}
+    aside{width:250px;background:rgba(12,8,32,.96);border-right:1px solid var(--line);padding:25px 16px;position:fixed;inset:0 auto 0 0;overflow:auto}
+    .brand{font-size:22px;font-weight:800;letter-spacing:.3px;padding:4px 10px 5px}
+    .brand span{color:var(--cyan)}
+    .tagline{color:var(--muted);font-size:11px;padding:0 10px 28px}
+    .nav-label{font-size:10px;color:#817397;text-transform:uppercase;letter-spacing:1.5px;padding:12px 10px}
+    .nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#c9bfd9;text-align:left;padding:11px 12px;margin:3px 0;border-radius:10px;cursor:pointer;font-size:13px}
+    .nav button:hover,.nav button.active{background:linear-gradient(90deg,rgba(139,53,255,.25),rgba(229,43,202,.08));color:white}
+    .nav .ico{width:19px;text-align:center;color:var(--cyan)}
+    main{margin-left:250px;width:calc(100% - 250px);padding:30px 34px 50px;max-width:1600px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}
+    .eyebrow{font-size:11px;color:var(--cyan);text-transform:uppercase;letter-spacing:1.8px;margin-bottom:8px}
+    h1{font-size:27px;margin:0 0 7px}
+    .sub{font-size:13px;color:var(--muted)}
+    .top-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{border:1px solid var(--line);background:#1a1030;color:white;border-radius:9px;padding:10px 14px;cursor:pointer;font-size:12px}
+    .btn.primary{background:linear-gradient(100deg,var(--purple),#6325c8);border:0}
+    .btn:hover{filter:brightness(1.15)}
+    .status{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:11px;border:1px solid rgba(74,222,163,.25);padding:7px 10px;border-radius:30px;background:rgba(74,222,163,.06)}
+    .dot{height:7px;width:7px;background:var(--green);border-radius:50%}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:20px 0}
+    .card{background:linear-gradient(145deg,rgba(23,16,45,.98),rgba(16,9,33,.98));border:1px solid var(--line);border-radius:14px;padding:19px;min-width:0}
+    .metric-label{color:var(--muted);font-size:12px}
+    .metric{font-size:28px;font-weight:750;margin:13px 0 5px}
+    .metric-note{font-size:11px;color:#9486aa}
+    .section-title{font-size:16px;margin:0 0 6px}
+    .section-desc{font-size:12px;color:var(--muted);margin:0 0 17px}
+    .two{display:grid;grid-template-columns:1.35fr 1fr;gap:15px}
+    .empty{border:1px dashed rgba(182,107,255,.3);border-radius:11px;padding:23px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+    .empty strong{display:block;color:#e8ddfa;font-size:13px;margin-bottom:4px}
+    .module-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .module{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:11px;padding:15px}
+    .module b{font-size:12px;display:block;margin:8px 0 5px}
+    .module p{font-size:11px;color:var(--muted);line-height:1.5;margin:0}
+    .module .ico{font-size:18px;color:var(--cyan)}
+    .panel{display:none}.panel.active{display:block}
+    .formrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+    input{background:#0b0719;color:white;border:1px solid var(--line);padding:11px 12px;border-radius:8px;min-width:220px;outline:none}
+    input:focus{border-color:var(--purple)}
+    .notice{font-size:11px;color:var(--muted);line-height:1.6;margin-top:14px}
+    footer{color:#766b89;font-size:10px;margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+    @media(max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.module-list{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:700px){aside{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line)}.app{display:block}main{margin:0;width:100%;padding:22px 16px}.nav{display:grid;grid-template-columns:repeat(2,1fr)}.nav-label{padding-top:18px}.top{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:repeat(2,1fr)}.module-list{grid-template-columns:1fr 1fr}h1{font-size:23px}}
+    @media(max-width:420px){.grid{grid-template-columns:1fr 1fr;gap:9px}.card{padding:14px}.metric{font-size:23px}.module-list{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">Pallaz<span>SEO</span></div>
+    <div class="tagline">SEO AUTOMATION WORKSPACE</div>
+    <div class="nav-label">Workspace</div>
+    <nav class="nav" id="nav">
+      <button class="active" data-panel="overview"><span class="ico">◈</span> Overview</button>
+      <button data-panel="websites"><span class="ico">◎</span> Website Manager</button>
+      <button data-panel="keywords"><span class="ico">⌕</span> Keyword Research</button>
+      <button data-panel="mapping"><span class="ico">⌗</span> Keyword Mapping</button>
+      <button data-panel="onpage"><span class="ico">▤</span> On-Page SEO</button>
+      <button data-panel="technical"><span class="ico">⌘</span> Technical Audit</button>
+      <button data-panel="content"><span class="ico">✎</span> Content Planner</button>
+      <button data-panel="schema"><span class="ico">{ }</span> Schema Generator</button>
+      <button data-panel="backlinks"><span class="ico">↗</span> Backlink Monitor</button>
+      <button data-panel="speed"><span class="ico">ϟ</span> PageSpeed</button>
+      <button data-panel="competitors"><span class="ico">⇄</span> Competitors</button>
+      <button data-panel="reports"><span class="ico">▥</span> SEO Reports</button>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="top">
+      <div>
+        <div class="eyebrow">PallazSEO workspace</div>
+        <h1 id="pageTitle">SEO Overview</h1>
+        <div class="sub" id="pageSub">Your multi-website SEO workspace. Add a website to begin.</div>
+      </div>
+      <div class="top-actions">
+        <span class="status"><span class="dot"></span> Backend deployed</span>
+        <button class="btn primary" id="testApi">Test backend</button>
+      </div>
+    </header>
+
+    <section class="panel active" id="overview">
+      <div class="grid">
+        <div class="card"><div class="metric-label">Websites added</div><div class="metric" id="siteCount">0</div><div class="metric-note">Your managed properties</div></div>
+        <div class="card"><div class="metric-label">Keywords tracked</div><div class="metric">0</div><div class="metric-note">Awaiting keyword imports</div></div>
+        <div class="card"><div class="metric-label">Audits completed</div><div class="metric">0</div><div class="metric-note">No audits run yet</div></div>
+        <div class="card"><div class="metric-label">Reports generated</div><div class="metric">0</div><div class="metric-note">Reports will appear here</div></div>
+      </div>
+      <div class="two">
+        <div class="card">
+          <h2 class="section-title">Getting started</h2>
+          <p class="section-desc">Set up your first website before running SEO workflows.</p>
+          <div class="empty"><strong>Your SEO workspace is ready for setup</strong>Add a website, then connect available data sources such as Google Search Console. No website data has been imported yet.</div>
+          <div class="formrow"><button class="btn primary" onclick="showPanel('websites')">Add your first website</button></div>
+        </div>
+        <div class="card">
+          <h2 class="section-title">Backend connection</h2>
+          <p class="section-desc">Google Apps Script deployment check</p>
+          <div class="empty"><strong id="apiStatus">Deployment URL saved in this dashboard</strong>Click “Test backend” to open the live API response in a new tab. This first version does not yet read or write client records.</div>
+          <p class="notice">Security: the current endpoint is public and returns basic status information only. Authentication and protected data operations must be added before storing or exposing client data.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:15px">
+        <h2 class="section-title">SEO modules</h2>
+        <p class="section-desc">The dashboard navigation is prepared. Each module will be connected in later development steps.</p>
+        <div class="module-list">
+          <div class="module"><span class="ico">⌕</span><b>Keyword research</b><p>Discover, group and prioritise search terms.</p></div>
+          <div class="module"><span class="ico">▤</span><b>On-page optimisation</b><p>Review titles, descriptions, headings and page content.</p></div>
+          <div class="module"><span class="ico">⌘</span><b>Technical audit</b><p>Check indexability, links, canonicals and page structure.</p></div>
+          <div class="module"><span class="ico">✎</span><b>Content planning</b><p>Organise topics, briefs and publishing schedules.</p></div>
+          <div class="module"><span class="ico">{ }</span><b>Schema generator</b><p>Create structured data for review and approval.</p></div>
+          <div class="module"><span class="ico">ϟ</span><b>Performance</b><p>Review speed metrics and improvement opportunities.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="websites">
+      <div class="card">
+        <h2 class="section-title">Website Manager</h2>
+        <p class="section-desc">Add the websites you manage. This first version keeps entries in this browser only; database saving will be connected in a later step.</p>
+        <div class="formrow"><input id="siteName" placeholder="Website / client name"><input id="siteUrl" placeholder="https://example.com" type="url"><button class="btn primary" id="addSite">Add website</button></div>
+        <div id="siteList" class="empty" style="margin-top:16px">No websites added in this browser yet.</div>
+        <p class="notice">Do not enter passwords, API keys or other confidential credentials here.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="keywords"><div class="card"><h2 class="section-title">Keyword Research</h2><p class="section-desc">Keyword discovery and metrics will be added after website and data-source setup.</p><div class="empty">No keyword data yet.</div></div></section>
+    <section class="panel" id="mapping"><div class="card"><h2 class="section-title">Keyword Mapping</h2><p class="section-desc">Map target keywords to the most relevant landing pages.</p><div class="empty">No keyword mappings yet.</div></div></section>
+    <section class="panel" id="onpage"><div class="card"><h2 class="section-title">On-Page SEO</h2><p class="section-desc">Review page titles, meta descriptions, headings, image alt text and internal links.</p><div class="empty">No page audits yet.</div></div></section>
+    <section class="panel" id="technical"><div class="card"><h2 class="section-title">Technical SEO Audit</h2><p class="section-desc">Technical crawling and issue detection will be configured in a later step.</p><div class="empty">No technical audit has been run.</div></div></section>
+    <section class="panel" id="content"><div class="card"><h2 class="section-title">Content Planner</h2><p class="section-desc">Plan content topics, briefs, drafts and publishing dates.</p><div class="empty">Your content calendar is currently empty.</div></div></section>
+    <section class="panel" id="schema"><div class="card"><h2 class="section-title">Schema Generator</h2><p class="section-desc">Generate structured data for review before publishing.</p><div class="empty">No schema records yet.</div></div></section>
+    <section class="panel" id="backlinks"><div class="card"><h2 class="section-title">Backlink Monitor</h2><p class="section-desc">Backlink imports and monitoring sources will be configured later. Free sources may have limited coverage.</p><div class="empty">No backlink data imported.</div></div></section>
+    <section class="panel" id="speed"><div class="card"><h2 class="section-title">PageSpeed</h2><p class="section-desc">PageSpeed Insights checks and recommendations will be added later.</p><div class="empty">No performance reports yet.</div></div></section>
+    <section class="panel" id="competitors"><div class="card"><h2 class="section-title">Competitor Analysis</h2><p class="section-desc">Add competitor domains after setting up a website.</p><div class="empty">No competitors configured.</div></div></section>
+    <section class="panel" id="reports"><div class="card"><h2 class="section-title">SEO Reports</h2><p class="section-desc">Reports will be generated from collected audit and performance data.</p><div class="empty">No reports generated yet.</div></div></section>
+
+    <footer>PallazSEO SEO Automation · Initial dashboard shell · Review all recommendations before applying changes to a live website.</footer>
+  </main>
+</div>
+<script>
+  const API_URL = "https://script.google.com/macros/s/AKfycbzBRyGD0jU0vGl8xSkIWpLguCVRLOz3OHZV7f9g3wEOCakCUY21dP6c_ox9pr30Vx-pqw/exec";
+  const titles = {
+    overview:["SEO Overview","Your multi-website SEO workspace. Add a website to begin."],
+    websites:["Website Manager","Manage the websites included in your SEO workspace."],
+    keywords:["Keyword Research","Discover and organise target search terms."],
+    mapping:["Keyword Mapping","Connect keywords with relevant landing pages."],
+    onpage:["On-Page SEO","Review page-level optimisation opportunities."],
+    technical:["Technical SEO Audit","Find technical issues that may affect crawling and indexing."],
+    content:["Content Planner","Organise content ideas, briefs and publishing plans."],
+    schema:["Schema Generator","Prepare structured data for review."],
+    backlinks:["Backlink Monitor","Track backlink data and opportunities."],
+    speed:["PageSpeed Reports","Review performance metrics and recommendations."],
+    competitors:["Competitor Analysis","Compare competing websites and search visibility."],
+    reports:["SEO Reports","Review and prepare SEO performance reports."]
+  };
+  function showPanel(id){
+    document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));
+    document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));
+    document.getElementById("pageTitle").textContent=titles[id][0];
+    document.getElementById("pageSub").textContent=titles[id][1];
+  }
+  document.getElementById("nav").addEventListener("click",e=>{
+    const b=e.target.closest("button[data-panel]"); if(b) showPanel(b.dataset.panel);
+  });
+  document.getElementById("testApi").addEventListener("click",()=>window.open(API_URL,"_blank","noopener"));
+  const sites=[];
+  document.getElementById("addSite").addEventListener("click",()=>{
+    const name=document.getElementById("siteName").value.trim();
+    let url=document.getElementById("siteUrl").value.trim();
+    if(!name||!url){alert("Enter both a website name and URL.");return;}
+    if(!/^https?:\/\//i.test(url)) url="https://"+url;
+    try{new URL(url)}catch(_){alert("Enter a valid website URL.");return;}
+    sites.push({name,url});
+    document.getElementById("siteCount").textContent=sites.length;
+    document.getElementById("siteName").value="";
+    document.getElementById("siteUrl").value="";
+    document.getElementById("siteList").className="";
+    document.getElementById("siteList").innerHTML=sites.map(s=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:10px;border-bottom:1px solid rgba(182,107,255,.14);font-size:12px"><strong>${escapeHtml(s.name)}</strong><a style="color:#19c7ff" href="${escapeAttr(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.url)}</a></div>`).join("");
+  });
+  function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function escapeAttr(s){return escapeHtml(s);}
+</script>
+</body>
+</html>
