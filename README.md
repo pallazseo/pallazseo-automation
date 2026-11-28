@@ -1,0 +1,1 @@
+# pallazseo-automation
